@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "practice_id": "PR03",
+  "commit": "TODO_SHA_КОММИТА_РЕАЛИЗАЦИИ",
+  "course_kit": {
+    "version": "v1-w14",
+    "archive_sha256": "e25042d832730390a9d5836e8ff337998f532880174a6d41fe64c51afa36973c"
+  },
+  "commands": [
+    "ros2 pkg create --build-type ament_python --node-name patrol patrol --dependencies rclpy geometry_msgs",
+    "colcon build --symlink-install --packages-select patrol",
+    "source install/setup.bash",
+    "python3 -m pytest src/patrol/test",
+    "cd src/patrol && python3 -m pytest test -v",
+    "ros2 launch turtle_bringup sim.launch.py",
+    "ros2 run patrol patrol",
+    "ros2 node list --no-daemon --spin-time 2",
+    "ros2 node info /patrol --no-daemon --spin-time 5",
+    "ros2 topic info /cmd_vel --verbose",
+    "ros2 topic info /turtle1/cmd_vel --verbose",
+    "ros2 topic echo /turtle1/pose --once",
+    "ros2 run patrol patrol --ros-args -r cmd_vel:=/turtle1/cmd_vel",
+    "timeout 10 ros2 topic hz /cmd_vel",
+    "timeout 10 ros2 topic hz /turtle1/cmd_vel"
+  ],
+  "tests": [
+    {
+      "name": "сборка пакета patrol (colcon build: Finished, 1 package finished)",
+      "status": "passed"
+    },
+    {
+      "name": "нода появляется в графе: /patrol в ros2 node list --no-daemon --spin-time 2",
+      "status": "passed"
+    },
+    {
+      "name": "чистая функция choose_command: поза=None -> нулевой Twist; поза есть -> 0.5/0.3; функция без состояния (pytest, tests.txt)",
+      "status": "passed"
+    },
+    {
+      "name": "линты пакета: flake8, pep257 -> PASSED (tests.txt: 5 passed, 1 skipped); test_copyright пропущен шаблонной меткой пакета, фактическая проверка ament_copyright src/patrol -> No problems found, checked 7 files",
+      "status": "passed"
+    },
+    {
+      "name": "дефект: издатель в /cmd_vel, Subscription count 0, при этом ros2 topic hz /cmd_vel ~10 Гц и поза не меняется (topic info --verbose, topic echo --once)",
+      "status": "passed"
+    },
+    {
+      "name": "исправление: -r cmd_vel:=/turtle1/cmd_vel — издатель patrol и подписчик turtlesim на одном топике, черепаха движется (node info, topic info --verbose, topic echo --once)",
+      "status": "passed"
+    },
+    {
+      "name": "частота команд за 10 с: timeout 10 ros2 topic hz /turtle1/cmd_vel = 9.999-10.001 Гц (std dev 0.0003 с)",
+      "status": "passed"
+    },
+    {
+      "name": "остановка: после Ctrl+C скорости в /turtle1/pose обнулились, координаты сохранились — команда торможения не отправлялась",
+      "status": "passed"
+    }
+  ],
+  "defect": {
+    "reproducer": "ros2 run patrol patrol при запущенном turtlesim — черепаха не двигается. ros2 node info /patrol --no-daemon: Subscribers /turtle1/pose, Publishers /cmd_vel. ros2 topic info /cmd_vel --verbose: Publisher count 1 (patrol), Subscription count 0. ros2 topic hz /cmd_vel: 9.996-10.001 Гц, то есть издатель работает. ros2 topic echo /turtle1/pose --once: x=5.544444561004639, y=5.544444561004639, theta=0.0, linear_velocity=0.0, angular_velocity=0.0 — черепаха в точке спавна.",
+    "root_cause": "create_publisher(Twist, 'cmd_vel', 10) использует относительное имя: оно наследует пространство имён ноды, у /patrol это /, поэтому разрешилось в /cmd_vel. Симулятор подписан на /turtle1/cmd_vel. Связь конечных точек строится по полному имени топика и типу одновременно; /cmd_vel и /turtle1/cmd_vel — разные топики одного типа geometry_msgs/msg/Twist с одинаковым QoS (RELIABLE, VOLATILE) и одинаковым хэшем типа, поэтому правильные тип и частота сообщения не доставляются.",
+    "proof_after": "ros2 run patrol patrol --ros-args -r cmd_vel:=/turtle1/cmd_vel (изменено только имя, код тот же). ros2 node info /patrol --no-daemon: Publishers /turtle1/cmd_vel. ros2 topic info /turtle1/cmd_vel --verbose: Publisher count 1 (patrol, GID 01.0f.c8.4f.1b.15...) и Subscription count 1 (turtlesim), GID издателя отличается от случая «до», то есть соединение создано заново. ros2 topic echo /turtle1/pose --once: x=6.65466833114624, y=5.971636772155762, theta=0.7298352122306824, linear_velocity=0.5, angular_velocity=0.30000001192092896 (поля turtlesim/msg/Pose — float32). timeout 10 ros2 topic hz /turtle1/cmd_vel: 9.999-10.001 Гц. Траектория — окружность радиусом 0.5/0.3 ≈ 1.67, расчётный курс в точке остановки 0.4285 рад против наблюдённого 0.4275 рад. После Ctrl+C: x=6.235114097595215, y=5.696110248565674, theta=0.4275234043598175, обе скорости 0.0 — симулятор погасил скорость сам, команды остановки не было."
+  },
+  "claims": {
+    "public_tests_passed": true,
+    "defect_reproduced": true,
+    "defect_fixed": true
+  },
+  "time": {
+    "contact_academic_hours": 2,
+    "self_study_hours": 3
+  },
+  "ai_used": true
+}
