@@ -101,18 +101,9 @@ class PoseMonitor(Node):
         qos = make_qos(name, int(self.get_parameter('depth').value))
 
         self.received = 0
-        self.incompatible = 0
 
-        try:
-            self.sub = self.create_subscription(
-                Pose, SENSOR_TOPIC, self.on_pose, qos,
-                event_callbacks={
-                    'incompatible_requested': self.on_incompatible})
-        except TypeError:
-            # В этой версии rclpy события QoS недоступны - только счётчики.
-            self.sub = self.create_subscription(
-                Pose, SENSOR_TOPIC, self.on_pose, qos)
-
+        self.sub = self.create_subscription(
+            Pose, SENSOR_TOPIC, self.on_pose, qos)
         self.stats_timer = self.create_timer(STATS_PERIOD, self.report)
         self.get_logger().info(
             'pose_monitor: requested reliability=%s depth=%d'
@@ -121,16 +112,9 @@ class PoseMonitor(Node):
     def on_pose(self, message):
         self.received += 1
 
-    def on_incompatible(self, event):
-        self.incompatible = event.total_count
-        self.get_logger().warn(
-            'несовместимый QoS: подписчик не соединяется с издателем '
-            'sensor_pose (событий: %d)' % self.incompatible)
-
     def report(self):
         self.get_logger().info(
-            'pose_monitor: получено %d, несовместимых QoS %d'
-            % (self.received, self.incompatible))
+            'pose_monitor: получено %d сообщений' % self.received)
 
 
 def _run(node_class):

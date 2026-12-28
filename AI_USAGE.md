@@ -79,7 +79,7 @@
 # PR05
 
 - Использован ИИ: да
-- Модель и версия: Qwen <точное название из интерфейса>
+- Модель и версия: Qwen3.8-Flash-Next
 - Среда или интерфейс агента: веб-чат (диалоговый режим), код переносился в репозиторий вручную
 - Затронутые компоненты: `src/course_bringup/` (пакет, `launch/patrol.launch.py`,
   `course_bringup/pose_relay.py`, `setup.py`, `package.xml`, тесты), `config/qos-overrides.yaml`,
@@ -89,11 +89,12 @@
   namespace и абсолютное имя позы turtlesim; профили `QoSProfile` и разбор несовместимости
   best-effort издателя с reliable-подписчиком; порядок прогонов «до/после» и повтор одной и той
   же записи с overrides; тексты `defect`/`root_cause`/`proof_after`
-- Как результат был проверен независимо: `colcon build` и `colcon test` без ошибок,
-  `python3 -m pytest test -v` -> <N> passed; `ros2 node list` и `ros2 topic list` показали имена
-  в `/robot_a` и глобального turtlesim; `ros2 topic info --verbose` зафиксировал BEST_EFFORT у
-  издателя и RELIABLE у подписчика; `timeout 3s ros2 topic echo --qos-reliability reliable
-  --once` -> пусто и код 124, `--qos-reliability best_effort --once` -> поза и код 0;
-  `ros2 bag info` -> один поток `/robot_a/sensor_pose` ([turtlesim/msg/Pose], Messages > 0);
-  повтор той же записи с `config/qos-overrides.yaml` дал 0 и 124 соответственно. Все выводы в
-  `evidence/pr05` получены на моей машине, ассистентом не генерировались
+- Как результат был проверен независимо: `colcon build` без ошибок,
+  `python3 -m pytest test -v` -> `6 passed, 1 skipped`; `ros2 node list --no-daemon
+  --spin-time 6` и `ros2 topic list` показали имена в `/robot_a` и глобального turtlesim;
+  `ros2 topic info --verbose` зафиксировал BEST_EFFORT у издателя и RELIABLE у подписчика;
+  `timeout 3s ros2 topic echo --qos-reliability reliable --once` -> пусто и код 124,
+  `--qos-reliability best_effort --once` -> поза и код 0; `ros2 bag info` -> один поток
+  `/robot_a/sensor_pose` ([turtlesim/msg/Pose], `Messages: 1775`); повтор той же записи с
+  `config/qos-overrides.yaml` дал 0 и 124 соответственно. Все выводы в `evidence/pr05` получены
+  на моей машине, ассистентом не генерировались
