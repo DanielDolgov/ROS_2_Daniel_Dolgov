@@ -1,0 +1,57 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/daniel_dolgov/COURSE_3.1/Robotics/src/course_description
+plugins: ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-3.4.11, launch-testing-ros-0.26.12, ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-lint-0.17.5, cov-4.1.0, colcon-core-0.21.1
+collecting ... collected 16 items
+
+test/test_copyright.py::test_copyright SKIPPED (No copyright header ...) [  6%]
+test/test_flake8.py::test_flake8 PASSED                                  [ 12%]
+test/test_pep257.py::test_pep257 PASSED                                  [ 18%]
+test/test_vehicle_model.py::test_tree_is_connected_and_acyclic PASSED    [ 25%]
+test/test_vehicle_model.py::test_sensor_parents_match_contract FAILED    [ 31%]
+test/test_vehicle_model.py::test_sensor_joints_are_fixed PASSED          [ 37%]
+test/test_vehicle_model.py::test_sensor_absolute_positions FAILED        [ 43%]
+test/test_vehicle_model.py::test_camera_points_forward PASSED            [ 50%]
+test/test_vehicle_model.py::test_camera_optical_frame_rotation PASSED    [ 56%]
+test/test_vehicle_model.py::test_wheels_touch_ground_and_match_track PASSED [ 62%]
+test/test_vehicle_model.py::test_steering_is_revolute_about_z PASSED     [ 68%]
+test/test_vehicle_model.py::test_links_have_visual_collision_inertial PASSED [ 75%]
+test/test_vehicle_model.py::test_inertia_is_physically_possible PASSED   [ 81%]
+test/test_vehicle_model.py::test_wheel_inertia_matches_cylinder PASSED   [ 87%]
+test/test_vehicle_model.py::test_dimensions_are_parameterized PASSED     [ 93%]
+test/test_vehicle_model.py::test_required_properties_defined PASSED      [100%]
+
+=================================== FAILURES ===================================
+______________________ test_sensor_parents_match_contract ______________________
+
+urdf = <Element 'robot' at 0x773986c6bdd0>
+
+    def test_sensor_parents_match_contract(urdf):
+        """Сенсоры закреплены на корпусе - этот тест падает на дефекте."""
+        joints = joints_of(urdf)
+>       assert joints['lidar_link_joint']['parent'] == 'base_link'
+E       AssertionError: assert 'camera_link' == 'base_link'
+E         - base_link
+E         + camera_link
+
+test/test_vehicle_model.py:158: AssertionError
+________________________ test_sensor_absolute_positions ________________________
+
+urdf = <Element 'robot' at 0x773986c6bdd0>
+
+    def test_sensor_absolute_positions(urdf):
+        """Абсолютные позиции сенсоров пересчитаны независимо от Xacro."""
+        joints = joints_of(urdf)
+        p = xacro_properties()
+>       assert close(absolute_transform('lidar_link', joints),
+                     (p['lidar_x'], 0.0, p['lidar_z']))
+E       AssertionError: assert False
+E        +  where False = close((0.7250000000000001, 0.0, 0.5545), (0.28, 0.0, 0.31850000000000006))
+E        +    where (0.7250000000000001, 0.0, 0.5545) = absolute_transform('lidar_link', {'camera_link_joint': {'axis': (0, 0, 0), 'child': 'camera_link', 'parent': 'base_link', 'rpy': (0.0, 0.0, 0.0), ...}, 'camera_optical_joint': {'axis': (0, 0, 0), 'child': 'camera_optical_frame', 'parent': 'camera_link', 'rpy': (-1.5707963267948966, 0.0, -1.5707963267948966), ...}, 'front_left_steering_joint': {'axis': (0.0, 0.0, 1.0), 'child': 'front_left_steering_link', 'parent': 'base_link', 'rpy': (0.0, 0.0, 0.0), ...}, 'front_left_wheel_joint': {'axis': (0.0, 1.0, 0.0), 'child': 'front_left_wheel_link', 'parent': 'front_left_steering_link', 'rpy': (0.0, 0.0, 0.0), ...}, ...})
+
+test/test_vehicle_model.py:176: AssertionError
+=========================== short test summary info ============================
+FAILED test/test_vehicle_model.py::test_sensor_parents_match_contract - Asser...
+FAILED test/test_vehicle_model.py::test_sensor_absolute_positions - Assertion...
+=================== 2 failed, 13 passed, 1 skipped in 1.08s ====================

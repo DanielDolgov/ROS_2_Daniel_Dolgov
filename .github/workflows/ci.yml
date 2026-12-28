@@ -1,10 +1,10 @@
-name: PR05 — course_bringup, QoS и evidence
+name: PR06 — модель робота, tf2 и QoS преобразований
 
 on: [push, pull_request]
 
 jobs:
-  pr05-build:
-    name: PR05 — сборка, тесты и комплектность evidence
+  pr06-build:
+    name: PR06 — xacro, check_urdf, тесты и комплектность evidence
     runs-on: ubuntu-latest
     container:
       image: ros:jazzy
@@ -21,41 +21,52 @@ jobs:
       - name: Установить недостающие ROS-пакеты
         shell: bash
         run: |
-          apt-get update -qq
-          apt-get install -y -qq \
+          set -o pipefail
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            ros-jazzy-xacro \
+            ros-jazzy-robot-state-publisher \
+            ros-jazzy-urdfdom \
+            ros-jazzy-tf2-tools \
+            ros-jazzy-tf2-ros \
             ros-jazzy-turtlesim \
-            ros-jazzy-ros2bag \
-            ros-jazzy-rosbag2 \
-            ros-jazzy-rosbag2-py \
-            ros-jazzy-rosbag2-storage-mcap \
-            ros-jazzy-mcap-vendor
+            python3-pytest
 
-      - name: Собрать PR05
+      - name: Собрать workspace
         shell: bash
         run: |
           set -o pipefail
           source /opt/ros/jazzy/setup.bash
-          colcon build --symlink-install \
-            --packages-select patrol turtle_bringup course_bringup
+          ls src
+          colcon build --symlink-install
           source install/setup.bash
-          ros2 pkg prefix patrol
-          ros2 pkg executables patrol
-          ros2 pkg executables course_bringup
-          ros2 bag record --help | grep -qi mcap
+          ros2 pkg prefix course_description
 
-      - name: Тесты пакета patrol
+      - name: Xacro разворачивается, URDF структурно корректен
+        shell: bash
+        run: |
+          set -o pipefail
+          source /opt/ros/jazzy/setup.bash
+          source install/setup.bash
+          xacro src/course_description/urdf/vehicle.urdf.xacro > /tmp/vehicle.urdf
+          check_urdf /tmp/vehicle.urdf | tee /tmp/check-urdf.txt
+          grep -q 'root Link: base_link has 7 child' /tmp/check-urdf.txt
+          grep -q 'lidar_link' /tmp/check-urdf.txt
+
+      - name: Тесты пакета course_description
         shell: bash
         run: |
           source /opt/ros/jazzy/setup.bash
           source install/setup.bash
-          cd src/patrol && python3 -m pytest test -v
+          cd src/course_description && python3 -m pytest test -v
 
-      - name: Тесты пакета course_bringup
+      - name: Тесты остальных пакетов курса
         shell: bash
         run: |
           source /opt/ros/jazzy/setup.bash
           source install/setup.bash
-          cd src/course_bringup && python3 -m pytest test -v
+          cd src/patrol && python3 -m pytest test -q
+          cd ../course_bringup && python3 -m pytest test -q
 
       - name: Скачать зафиксированный комплект курса
         shell: bash
@@ -65,6 +76,6 @@ jobs:
           mkdir -p .course-kit
           tar -xzf /tmp/course-kit.tar.gz -C .course-kit
 
-      - name: Проверить комплектность evidence PR05
+      - name: Проверить комплектность evidence PR06
         shell: bash
-        run: python3 .course-kit/v1/tools/check_practice.py PR05 --submission .
+        run: python3 .course-kit/v1/tools/check_practice.py PR06 --submission .

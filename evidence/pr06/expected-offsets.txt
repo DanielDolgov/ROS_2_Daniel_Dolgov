@@ -1,0 +1,8 @@
+camera_link            fixed      camera_link_joint          x=0.4450 y=0.0000 z=0.2360
+camera_optical_frame   fixed      camera_optical_joint       x=0.4450 y=0.0000 z=0.2360
+lidar_link             fixed      lidar_link_joint           x=0.2800 y=0.0000 z=0.3185
+imu_link               fixed      imu_link_joint             x=-0.1500 y=0.0000 z=0.1960
+front_left_wheel_link  continuous front_left_wheel_joint     x=0.4000 y=0.3400 z=0.1200
+front_right_wheel_link continuous front_right_wheel_joint    x=0.4000 y=-0.3400 z=0.1200
+rear_left_wheel_link   continuous rear_left_wheel_joint      x=-0.4000 y=0.3400 z=0.1200
+rear_right_wheel_link  continuous rear_right_wheel_joint     x=-0.4000 y=-0.3400 z=0.1200
