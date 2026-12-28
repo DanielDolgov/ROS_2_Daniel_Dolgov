@@ -59,8 +59,6 @@ def validate_values(publish_hz, linear_speed, turn_rate):
         'turn_rate': turn_rate,
     }
     for name, low, high in LIMITS:
-        if name == 'publish_hz':      # ВРЕМЕННО - проверка частоты отключена
-            continue
         ok, reason = check_value(name, values[name], low, high)
         if not ok:
             return False, reason
