@@ -98,3 +98,40 @@
   `/robot_a/sensor_pose` ([turtlesim/msg/Pose], `Messages: 1775`); повтор той же записи с
   `config/qos-overrides.yaml` дал 0 и 124 соответственно. Все выводы в `evidence/pr05` получены
   на моей машине, ассистентом не генерировались
+
+# PR06
+
+- Использован ИИ: да
+- Модель и версия: Qwen <точное название из интерфейса>
+- Среда или интерфейс агента: веб-чат (диалоговый режим), код переносился в репозиторий
+  вручную, команды выполнялись мной в WSL2 (Ubuntu 24.04, ROS 2 Jazzy, ROS_DOMAIN_ID=16)
+- Затронутые компоненты: `src/course_description/` (`package.xml`, `setup.py`, `setup.cfg`,
+  `urdf/vehicle.urdf.xacro`, `launch/description.launch.py`, `config/display.rviz`,
+  `course_description/offsets.py`, `test/test_vehicle_model.py`, копированные шаблоны
+  `test/test_{copyright,flake8,pep257}.py`, `conftest.py`), `.github/workflows/ci.yml`,
+  `evidence/pr06/`
+- Характер помощи: структура пакета описания и подача развёрнутого Xacro в `robot_description`
+  через `Command` + `ParameterValue`; параметризация шасси (колёсная база, колея, радиус и
+  ширина колеса) именованными `xacro:property` и макросы колеса, поворотного кулака и
+  фиксированного сенсора; формулы инерции параллелепипеда и цилиндра; оптическая система
+  координат камеры по REP-103; порядок диагностики в RViz и снятие QoS `/tf_static` с явными
+  `--qos-durability`/`--qos-reliability`; тесты структуры дерева и абсолютной геометрии;
+  порядок коммитов для стадий «сломать/доказать»; формулировки `defect`/`root_cause`/`proof_after`
+- Как результат был проверен независимо: `colcon build` — `Finished <<< course_description` без
+  test failures; `xacro ... > /tmp/vehicle.urdf` завершается с кодом 0, `check_urdf` печатает
+  `root Link: base_link has 7 child(ren)` — 12 звеньев и 11 сочленений (model-check.txt);
+  `python3 -m pytest test -v` в `src/course_description` -> `15 passed, 1 skipped`
+  (`test_copyright` пропускается шаблоном пакета); `ros2 launch course_description
+  description.launch.py use_rviz:=true` поднимает `robot_state_publisher`, RViz с
+  `Fixed Frame = base_link` показывает связную модель; `ros2 run tf2_ros tf2_echo
+  base_link lidar_link` даёт `<0.280, 0.000, 0.319>` — совпадает с
+  `python3 -m course_description.offsets` и таблицей frames.md; `view_frames` сохраняет одно
+  дерево с корнем `base_link`; `ros2 topic info /tf_static --verbose` даёт `Publisher count: 1`,
+  `Node name: robot_state_publisher`, `Reliability: RELIABLE`, `Durability: TRANSIENT_LOCAL`;
+  `echo --qos-durability transient_local` напечатал преобразования (`exit=0`),
+  `--qos-durability volatile` — ничего (`exit=124`), у `/tf` `Durability: VOLATILE`
+  (tf-qos.txt). Дефект: `parent="camera_link"` сохранил зелёный `check_urdf` (у корня 6 детей
+  вместо 7), но `tf2_echo base_link lidar_link` вернул `<0.725, 0.000, 0.554>`, а `pytest` дал
+  `2 failed, 13 passed, 1 skipped` (defect-tests.txt); после возврата `base_link` тот же тест
+  зелёный и `tf2_echo` вернулся к `<0.280, 0.000, 0.319>` (lidar-parent-fixed.txt). Все выводы
+  в `evidence/pr06` получены на моей машине, ассистентом не генерировались
