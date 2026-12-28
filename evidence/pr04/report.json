@@ -1,0 +1,60 @@
+﻿{
+  "schema_version": 1,
+  "practice_id": "PR04",
+  "commit": "TODO_SHA_КОММИТА_РЕАЛИЗАЦИИ",
+  "course_kit": {
+    "version": "v1-w14",
+    "archive_sha256": "e25042d832730390a9d5836e8ff337998f532880174a6d41fe64c51afa36973c"
+  },
+  "commands": [
+    "colcon build --symlink-install --packages-select patrol",
+    "cd src/patrol && python3 -m pytest test -v",
+    "ros2 launch turtle_bringup sim.launch.py",
+    "ros2 run patrol patrol",
+    "ros2 param get /patrol publish_hz",
+    "ros2 param get /patrol linear_speed",
+    "ros2 param set /patrol publish_hz 0.0",
+    "ros2 param set /patrol publish_hz 5.0",
+    "ros2 param set /patrol turn_rate -0.4",
+    "ros2 param set /patrol publish_hz -2.0",
+    "ros2 param set /patrol publish_hz .nan",
+    "ros2 param set /patrol linear_speed 2.0",
+    "ros2 node list --no-daemon --spin-time 2",
+    "ros2 topic info /turtle1/cmd_vel --verbose",
+    "ros2 param dump /patrol",
+    "ros2 service list -t",
+    "ros2 service type /clear",
+    "ros2 service call /clear std_srvs/srv/Empty '{}'",
+    "ros2 topic echo /turtle1/pose --once",
+    "ros2 action list -t",
+    "ros2 action info /turtle1/rotate_absolute",
+    "ros2 interface show turtlesim/action/RotateAbsolute"
+  ],
+  "tests": [
+    {"name": "сборка пакета patrol (colcon build: Summary: 1 package finished)", "status": "passed"},
+    {"name": "три параметра объявлены со значениями 0.5 м/с, 0.3 рад/с, 10.0 Гц (ros2 param get, лог ноды)", "status": "passed"},
+    {"name": "чистые функции: 10 -> 5 Гц даёт период 0.1 -> 0.2 с; 0, -2.0, NaN, inf, 30.5, linear_speed 1.5, turn_rate 1.5 отклоняются; границы диапазонов включительно (pytest, tests.txt: 13 passed, 1 skipped)", "status": "passed"},
+    {"name": "тест ROS-ноды: set_parameters_atomically(publish_hz=0.0) -> результат не успешен, node.timer is old_timer, publish_hz = 10.0 (tests-restored.txt: 11 passed)", "status": "passed"},
+    {"name": "тест ROS-ноды: допустимое 5.0 заменяет таймер (node.timer is not old_timer, is_canceled() is False) - двух таймеров не остаётся", "status": "passed"},
+    {"name": "дефект: при отключённой проверке publish_hz=0.0 принят, ZeroDivisionError в post-set колбэке apply, процесс ноды завершился с кодом 1 (run-defect.txt, tests-defect.txt: 6 failed)", "status": "passed"},
+    {"name": "исправление: 0.0 отклонён с причиной 'вне диапазона [1, 30]', ros2 param get = 10.0, /patrol осталась в ros2 node list, тот же набор тестов 11 passed без правки тестов", "status": "passed"},
+    {"name": "пересоздание таймера на живой ноде: ros2 param set publish_hz 5.0 -> Set parameter successful, param get = 5.0, лог ноды 'таймер пересоздан: период 0.2000 с (5.0 Гц)'", "status": "passed"},
+    {"name": "прочие границы на живой ноде: turn_rate -0.4 принят, publish_hz -2.0 и .nan и linear_speed 2.0 отклонены с отдельными причинами, ros2 param dump показывает прежние значения", "status": "passed"},
+    {"name": "готовые механизмы: ros2 service call /clear std_srvs/srv/Empty '{}' выполнен (тurtlesim: Clearing turtlesim), поза до и после идентична; /turtle1/rotate_absolute найден ros2 action list -t, тип и части goal/result/feedback получены ros2 interface show", "status": "passed"}
+  ],
+  "defect": {
+    "reproducer": "Коммит d0c5ed678ff565e5c28c6d5dd7f3dc55cd5ad3a9: в validate_values отключена ветка проверки publish_hz (две строки, больше ничего не менялось). При запущенных turtlesim и patrol вызов ros2 param set /patrol publish_hz 0.0: параметр принят, в терминале ноды Traceback ZeroDivisionError: float division by zero в patrol.py:156 apply на строке self.create_timer(1.0 / self.publish_hz, self.tick), далее rclpy пререкает исключение из обработчика сервиса параметров в spin (executors.py:926 raise handler.exception()) и процесс завершается: [ros2run]: Process exited with failure 1. Тот же сценарий в pytest: test_zero_hz_rejected_without_touching_timer упал с ZeroDivisionError, ещё 5 тестов с 'assert not True' (tests-defect.txt: 6 failed, 5 passed).",
+    "root_cause": "Период таймера вычисляется как 1 / publish_hz. Вся защита значений стоит на входе, в on-set колбэке validate, и именно она не даёт нулю дойти до вычисления периода. После отключения проверки значение проходит в parameter_service.set_parameters_atomically, rclpy применяет его и вызывает post-set колбэк apply, где к моменту деления прежний таймер уже снят (timer.cancel()) и уничтожен (destroy_timer), а новый не создаётся из-за исключения. Активное состояние разрушается дважды: таймер потерян без возможности восстановления и процесс ноды завершается, поскольку исключение из обработчика сервиса параметров пререкается наружу цикла spin. Отказ недопустимого значения должна выполнять проверка на входе, до любых изменений таймера и активного состояния.",
+    "proof_after": "Коммит a5f1bf2dfa033f23576600a8fc25ea89df2b0392 - удалены ровно те 2 строки, что были добавлены в коммите дефекта (git показал '1 file changed, 2 deletions(-)'), код ноды совпадает с базовым 1b7af4b. Тот же запрос ros2 param set /patrol publish_hz 0.0 теперь возвращает клиенту 'Setting parameter failed: publish_hz: 0 вне диапазона [1, 30]', в логе ноды '[WARN] отклонено: publish_hz: 0 вне диапазона [1, 30]', ros2 param get /patrol publish_hz остаётся 'Double value is: 10.0', ros2 node list --no-daemon --spin-time 2 по-прежнему печатает /patrol - нода жива и продолжает публиковать. Тот же набор тестов без единой правки даёт 11 passed (tests-restored.txt). Допустимое значение поток меняет: ros2 param set /patrol publish_hz 5.0 -> Set parameter successful, param get = 5.0, лог ноды 'таймер пересоздан: период 0.2000 с (5.0 Гц)', в тесте node.timer is not old_timer. Ограничение прогона: издатель в этом запуске опубликован в относительное cmd_vel (дефект имени из ПР03, лечится remap'ом), поэтому ros2 topic hz /turtle1/cmd_vel не вернул замеров и прямое измерение частоты 10 -> 5 Гц не зафиксировано; смена периода подтверждена значением параметра, строкой ноды и тестом."
+  },
+  "claims": {
+    "public_tests_passed": true,
+    "defect_reproduced": true,
+    "defect_fixed": true
+  },
+  "time": {
+    "contact_academic_hours": 2,
+    "self_study_hours": 3
+  },
+  "ai_used": true
+}

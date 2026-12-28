@@ -1,0 +1,20 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/daniel_dolgov/COURSE_3.1/Robotics/src/patrol
+plugins: ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-3.4.11, launch-testing-ros-0.26.12, ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-lint-0.17.5, cov-4.1.0, colcon-core-0.21.1
+collecting ... collected 11 items
+
+test/test_patrol.py::test_no_pose_yields_zero_command PASSED             [  9%]
+test/test_patrol.py::test_pose_yields_parameter_command PASSED           [ 18%]
+test/test_patrol.py::test_normal_change_10_to_5_hz PASSED                [ 27%]
+test/test_patrol.py::test_rejects_zero PASSED                            [ 36%]
+test/test_patrol.py::test_rejects_negative PASSED                        [ 45%]
+test/test_patrol.py::test_rejects_nan PASSED                             [ 54%]
+test/test_patrol.py::test_rejects_infinity_and_out_of_range PASSED       [ 63%]
+test/test_patrol.py::test_range_boundaries_are_inclusive PASSED          [ 72%]
+test/test_patrol.py::test_validation_does_not_change_input PASSED        [ 81%]
+test/test_patrol.py::test_zero_hz_rejected_without_touching_timer PASSED [ 90%]
+test/test_patrol.py::test_valid_hz_recreates_single_timer PASSED         [100%]
+
+============================== 11 passed in 0.72s ==============================
