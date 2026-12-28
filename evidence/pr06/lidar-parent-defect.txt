@@ -1,0 +1,114 @@
+# СНЯТО НА ДЕФЕКТЕ: parent lidar_link = camera_link при прежнем origin 0.28 0 0.3185
+$ ros2 run tf2_ros tf2_echo base_link lidar_link
+[37;1m2026-12-28 23:45:37.124 [31;1m[[37;1mRTPS_TRANSPORT_SHM[31;1m Error] [37mFailed init_port fastrtps_port7003: open_and_lock_file failed[34;1m -> Function [36mopen_port_internal[m
+[INFO] [1798476337.158624938] [tf2_echo]: Waiting for transform base_link ->  lidar_link: Invalid frame ID "base_link" passed to canTransform argument target_frame - frame does not exist
+At time 0.0
+- Translation: [0.725, 0.000, 0.554]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.000, 1.000]
+- Rotation: in RPY (radian) [0.000, -0.000, 0.000]
+- Rotation: in RPY (degree) [0.000, -0.000, 0.000]
+- Matrix:
+  1.000  0.000  0.000  0.725
+  0.000  1.000  0.000  0.000
+  0.000  0.000  1.000  0.554
+  0.000  0.000  0.000  1.000
+At time 0.0
+- Translation: [0.725, 0.000, 0.554]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.000, 1.000]
+- Rotation: in RPY (radian) [0.000, -0.000, 0.000]
+- Rotation: in RPY (degree) [0.000, -0.000, 0.000]
+- Matrix:
+  1.000  0.000  0.000  0.725
+  0.000  1.000  0.000  0.000
+  0.000  0.000  1.000  0.554
+  0.000  0.000  0.000  1.000
+At time 0.0
+- Translation: [0.725, 0.000, 0.554]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.000, 1.000]
+- Rotation: in RPY (radian) [0.000, -0.000, 0.000]
+- Rotation: in RPY (degree) [0.000, -0.000, 0.000]
+- Matrix:
+  1.000  0.000  0.000  0.725
+  0.000  1.000  0.000  0.000
+  0.000  0.000  1.000  0.554
+  0.000  0.000  0.000  1.000
+At time 0.0
+- Translation: [0.725, 0.000, 0.554]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.000, 1.000]
+- Rotation: in RPY (radian) [0.000, -0.000, 0.000]
+- Rotation: in RPY (degree) [0.000, -0.000, 0.000]
+- Matrix:
+  1.000  0.000  0.000  0.725
+  0.000  1.000  0.000  0.000
+  0.000  0.000  1.000  0.554
+  0.000  0.000  0.000  1.000
+At time 0.0
+- Translation: [0.725, 0.000, 0.554]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.000, 1.000]
+- Rotation: in RPY (radian) [0.000, -0.000, 0.000]
+- Rotation: in RPY (degree) [0.000, -0.000, 0.000]
+- Matrix:
+  1.000  0.000  0.000  0.725
+  0.000  1.000  0.000  0.000
+  0.000  0.000  1.000  0.554
+  0.000  0.000  0.000  1.000
+[INFO] [1798476342.537422793] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+exit=124 - tf2_echo убивает timeout, он не завершается сам; признак успеха - Translation
+$ ros2 run tf2_ros tf2_echo camera_link lidar_link
+[37;1m2026-12-28 23:45:43.161 [31;1m[[37;1mRTPS_TRANSPORT_SHM[31;1m Error] [37mFailed init_port fastrtps_port7003: open_and_lock_file failed[34;1m -> Function [36mopen_port_internal[m
+[INFO] [1798476343.194458345] [tf2_echo]: Waiting for transform camera_link ->  lidar_link: Invalid frame ID "camera_link" passed to canTransform argument target_frame - frame does not exist
+At time 0.0
+- Translation: [0.280, 0.000, 0.319]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.000, 1.000]
+- Rotation: in RPY (radian) [0.000, -0.000, 0.000]
+- Rotation: in RPY (degree) [0.000, -0.000, 0.000]
+- Matrix:
+  1.000  0.000  0.000  0.280
+  0.000  1.000  0.000  0.000
+  0.000  0.000  1.000  0.319
+  0.000  0.000  0.000  1.000
+At time 0.0
+- Translation: [0.280, 0.000, 0.319]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.000, 1.000]
+- Rotation: in RPY (radian) [0.000, -0.000, 0.000]
+- Rotation: in RPY (degree) [0.000, -0.000, 0.000]
+- Matrix:
+  1.000  0.000  0.000  0.280
+  0.000  1.000  0.000  0.000
+  0.000  0.000  1.000  0.319
+  0.000  0.000  0.000  1.000
+At time 0.0
+- Translation: [0.280, 0.000, 0.319]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.000, 1.000]
+- Rotation: in RPY (radian) [0.000, -0.000, 0.000]
+- Rotation: in RPY (degree) [0.000, -0.000, 0.000]
+- Matrix:
+  1.000  0.000  0.000  0.280
+  0.000  1.000  0.000  0.000
+  0.000  0.000  1.000  0.319
+  0.000  0.000  0.000  1.000
+At time 0.0
+- Translation: [0.280, 0.000, 0.319]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.000, 1.000]
+- Rotation: in RPY (radian) [0.000, -0.000, 0.000]
+- Rotation: in RPY (degree) [0.000, -0.000, 0.000]
+- Matrix:
+  1.000  0.000  0.000  0.280
+  0.000  1.000  0.000  0.000
+  0.000  0.000  1.000  0.319
+  0.000  0.000  0.000  1.000
+At time 0.0
+- Translation: [0.280, 0.000, 0.319]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.000, 1.000]
+- Rotation: in RPY (radian) [0.000, -0.000, 0.000]
+- Rotation: in RPY (degree) [0.000, -0.000, 0.000]
+- Matrix:
+  1.000  0.000  0.000  0.280
+  0.000  1.000  0.000  0.000
+  0.000  0.000  1.000  0.319
+  0.000  0.000  0.000  1.000
+[INFO] [1798476348.546684606] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+exit=124 - то же
+# Вывод: позиция лидара в base_link стала суммой base->camera (0.4450 0 0.2360)
+# и прежнего offset (0.28 0 0.3185) = 0.7250 0 0.5545. Связь camera_link -> lidar_link
+# жива и печатает тот же offset, значит неверен именно parent, а не смещение.

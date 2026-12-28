@@ -1,0 +1,25 @@
+$ xacro src/course_description/urdf/vehicle.urdf.xacro > /tmp/vehicle.urdf
+exit=0
+$ check_urdf /tmp/vehicle.urdf
+robot name is: course_ackermann
+---------- Successfully Parsed XML ---------------
+root Link: base_link has 7 child(ren)
+    child(1):  camera_link
+        child(1):  camera_optical_frame
+    child(2):  front_left_steering_link
+        child(1):  front_left_wheel_link
+    child(3):  front_right_steering_link
+        child(1):  front_right_wheel_link
+    child(4):  imu_link
+    child(5):  lidar_link
+    child(6):  rear_left_wheel_link
+    child(7):  rear_right_wheel_link
+exit=0
+$ colcon test --packages-select course_description
+Starting >>> course_description
+Finished <<< course_description [2.16s]
+
+Summary: 1 package finished [2.48s]
+exit=0
+$ colcon test-result --verbose
+Summary: 16 tests, 0 errors, 0 failures, 1 skipped
