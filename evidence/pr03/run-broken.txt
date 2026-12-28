@@ -1,0 +1,1 @@
+[INFO] [1798391550.528064729] [patrol]: patrol: waiting for /turtle1/pose

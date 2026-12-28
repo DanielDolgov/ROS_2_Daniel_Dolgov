@@ -1,25 +1,45 @@
-name: ROS checks
-
+name: PR03 — нода patrol и evidence
 on: [push, pull_request]
-
 jobs:
-  test:
+  pr03-build:
+    name: PR03 — сборка и тесты patrol
     runs-on: ubuntu-latest
     container:
-      image: osrf/ros:jazzy-desktop-full@sha256:d16957210572c5f919f3f9bd2fb0cc24a82542647489d8b8eda7c3beda31305f
+      image: ros:jazzy
+    timeout-minutes: 15
+    env:
+      COURSE_KIT_URL: https://ros.lms.ci.nsu.ru/downloads/robotics-course-kit-v1-w14-e25042d83273.tar.gz
+      COURSE_KIT_SHA256: e25042d832730390a9d5836e8ff337998f532880174a6d41fe64c51afa36973c
     steps:
-      - uses: actions/checkout@v4
+      - name: Получить всю историю коммитов
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Validate environment JSON
+      - name: Установить недостающие ROS-пакеты
         shell: bash
-        run: python3 -m json.tool evidence/pr01/environment.json > /dev/null
-      - name: Download course kit
+        run: apt-get update -qq && apt-get install -y -qq ros-jazzy-turtlesim
+      - name: Собрать PR03
         shell: bash
         run: |
-          curl -fsSLo course-kit.tar.gz "https://ros.lms.ci.nsu.ru/downloads/robotics-course-kit-v1-w05-bca214e3de6f.tar.gz"
-          mkdir -p .course-kit
-          tar -xzf course-kit.tar.gz -C .course-kit
-      - name: Check PR evidence
+          set -o pipefail
+          source /opt/ros/jazzy/setup.bash
+          colcon build --symlink-install --packages-select patrol turtle_bringup
+          source install/setup.bash
+          ros2 pkg prefix patrol
+          ros2 pkg executables patrol
+      - name: Тесты пакета patrol
         shell: bash
-        run: python3 .course-kit/v1/tools/check_practice.py PR01 --submission .
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          source install/setup.bash
+          cd src/patrol && python3 -m pytest test -v
+      - name: Скачать зафиксированный комплект курса
+        shell: bash
+        run: |
+          curl -fsSLo /tmp/course-kit.tar.gz "$COURSE_KIT_URL"
+          printf '%s  %s\n' "$COURSE_KIT_SHA256" /tmp/course-kit.tar.gz | sha256sum -c -
+          mkdir -p .course-kit
+          tar -xzf /tmp/course-kit.tar.gz -C .course-kit
+      - name: Проверить комплектность evidence PR03
+        shell: bash
+        run: python3 .course-kit/v1/tools/check_practice.py PR03 --submission .
