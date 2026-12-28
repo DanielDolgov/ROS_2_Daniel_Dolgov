@@ -1,7 +1,7 @@
 ﻿{
   "schema_version": 1,
   "practice_id": "PR04",
-  "commit": "TODO_SHA_КОММИТА_РЕАЛИЗАЦИИ",
+  "commit": "8c074ce289601d80a4a4812b38bed4d8700735df",
   "course_kit": {
     "version": "v1-w14",
     "archive_sha256": "e25042d832730390a9d5836e8ff337998f532880174a6d41fe64c51afa36973c"
