@@ -1,0 +1,110 @@
+[INFO] [launch]: All log files can be found below /home/daniel_dolgov/.ros/log/2026-12-28-15-38-12-684005-DESKTOP-UDV47IH-10011
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [turtlesim_node-1]: process started with pid [10015]
+[INFO] [patrol-2]: process started with pid [10016]
+[INFO] [pose_relay-3]: process started with pid [10017]
+[INFO] [pose_monitor-4]: process started with pid [10018]
+[INFO] [ros2-5]: process started with pid [10019]
+[turtlesim_node-1] [INFO] [1798447093.025146159] [turtlesim]: Starting turtlesim with node name /turtlesim
+[turtlesim_node-1] [INFO] [1798447093.043231696] [turtlesim]: Spawning turtle [turtle1] at x=[5.544445], y=[5.544445], theta=[0.000000]
+[pose_relay-3] [INFO] [1798447093.859282656] [robot_a.pose_relay]: pose_relay: /turtle1/pose -> sensor_pose, 10.0 Гц, offered=best_effort
+[pose_monitor-4] [INFO] [1798447093.874343354] [robot_a.pose_monitor]: pose_monitor: requested reliability=best_effort depth=10
+[patrol-2] [INFO] [1798447093.946144057] [robot_a.patrol]: patrol: 0.50 м/с, 0.30 рад/с, 10.0 Гц
+[ros2-5] stdin is not a terminal device. Keyboard handling disabled.[INFO] [1798447094.096437413] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[ros2-5] [INFO] [1798447094.096546678] [rosbag2_recorder]: Event publisher thread: Started
+[ros2-5] [INFO] [1798447094.109832479] [rosbag2_recorder]: Starting recording to 'evidence/pr05/bag'
+[ros2-5] [INFO] [1798447094.120954681] [rosbag2_recorder]: Listening for topics...
+[ros2-5] [INFO] [1798447094.121038195] [rosbag2_recorder]: Recording...
+[ros2-5] [INFO] [1798447094.121220965] [rosbag2_recorder]: Topics discovery started.
+[ros2-5] [INFO] [1798447094.349479119] [rosbag2_recorder]: Subscribed to topic '/robot_a/sensor_pose'
+[ros2-5] [INFO] [1798447094.349615567] [rosbag2_recorder]: All requested topics are subscribed. Stopping discovery...
+[ros2-5] [INFO] [1798447094.349677033] [rosbag2_recorder]: Topics discovery stopped.
+[pose_monitor-4] [INFO] [1798447095.835954963] [robot_a.pose_monitor]: pose_monitor: получено 20 сообщений
+[pose_monitor-4] [INFO] [1798447097.835341808] [robot_a.pose_monitor]: pose_monitor: получено 40 сообщений
+[pose_monitor-4] [INFO] [1798447099.835477833] [robot_a.pose_monitor]: pose_monitor: получено 60 сообщений
+[pose_monitor-4] [INFO] [1798447101.835675819] [robot_a.pose_monitor]: pose_monitor: получено 80 сообщений
+[pose_monitor-4] [INFO] [1798447103.835226189] [robot_a.pose_monitor]: pose_monitor: получено 100 сообщений
+[pose_monitor-4] [INFO] [1798447105.835198996] [robot_a.pose_monitor]: pose_monitor: получено 120 сообщений
+[pose_monitor-4] [INFO] [1798447107.835205023] [robot_a.pose_monitor]: pose_monitor: получено 140 сообщений
+[pose_monitor-4] [INFO] [1798447109.835431778] [robot_a.pose_monitor]: pose_monitor: получено 160 сообщений
+[pose_monitor-4] [INFO] [1798447111.835529280] [robot_a.pose_monitor]: pose_monitor: получено 180 сообщений
+[pose_monitor-4] [INFO] [1798447113.835223943] [robot_a.pose_monitor]: pose_monitor: получено 200 сообщений
+[pose_monitor-4] [INFO] [1798447115.835267826] [robot_a.pose_monitor]: pose_monitor: получено 220 сообщений
+[pose_monitor-4] [INFO] [1798447117.835820884] [robot_a.pose_monitor]: pose_monitor: получено 240 сообщений
+[pose_monitor-4] [INFO] [1798447119.835471267] [robot_a.pose_monitor]: pose_monitor: получено 260 сообщений
+[pose_monitor-4] [INFO] [1798447121.835407269] [robot_a.pose_monitor]: pose_monitor: получено 280 сообщений
+[pose_monitor-4] [INFO] [1798447123.835218261] [robot_a.pose_monitor]: pose_monitor: получено 300 сообщений
+[pose_monitor-4] [INFO] [1798447125.836057642] [robot_a.pose_monitor]: pose_monitor: получено 320 сообщений
+[pose_monitor-4] [INFO] [1798447127.835298706] [robot_a.pose_monitor]: pose_monitor: получено 340 сообщений
+[pose_monitor-4] [INFO] [1798447129.835429388] [robot_a.pose_monitor]: pose_monitor: получено 360 сообщений
+[pose_monitor-4] [INFO] [1798447131.835696652] [robot_a.pose_monitor]: pose_monitor: получено 380 сообщений
+[pose_monitor-4] [INFO] [1798447133.835284044] [robot_a.pose_monitor]: pose_monitor: получено 400 сообщений
+[pose_monitor-4] [INFO] [1798447135.835158769] [robot_a.pose_monitor]: pose_monitor: получено 420 сообщений
+[pose_monitor-4] [INFO] [1798447137.835230911] [robot_a.pose_monitor]: pose_monitor: получено 440 сообщений
+[pose_monitor-4] [INFO] [1798447139.835427001] [robot_a.pose_monitor]: pose_monitor: получено 460 сообщений
+[pose_monitor-4] [INFO] [1798447141.835238505] [robot_a.pose_monitor]: pose_monitor: получено 480 сообщений
+[pose_monitor-4] [INFO] [1798447143.835191927] [robot_a.pose_monitor]: pose_monitor: получено 500 сообщений
+[pose_monitor-4] [INFO] [1798447145.835498430] [robot_a.pose_monitor]: pose_monitor: получено 520 сообщений
+[pose_monitor-4] [INFO] [1798447147.835448607] [robot_a.pose_monitor]: pose_monitor: получено 540 сообщений
+[pose_monitor-4] [INFO] [1798447149.835230906] [robot_a.pose_monitor]: pose_monitor: получено 560 сообщений
+[pose_monitor-4] [INFO] [1798447151.835262501] [robot_a.pose_monitor]: pose_monitor: получено 580 сообщений
+[pose_monitor-4] [INFO] [1798447153.835401580] [robot_a.pose_monitor]: pose_monitor: получено 600 сообщений
+[pose_monitor-4] [INFO] [1798447155.835177004] [robot_a.pose_monitor]: pose_monitor: получено 620 сообщений
+[pose_monitor-4] [INFO] [1798447157.835106349] [robot_a.pose_monitor]: pose_monitor: получено 640 сообщений
+[pose_monitor-4] [INFO] [1798447159.835268579] [robot_a.pose_monitor]: pose_monitor: получено 660 сообщений
+[pose_monitor-4] [INFO] [1798447161.835369728] [robot_a.pose_monitor]: pose_monitor: получено 680 сообщений
+[pose_monitor-4] [INFO] [1798447163.835185468] [robot_a.pose_monitor]: pose_monitor: получено 700 сообщений
+[pose_monitor-4] [INFO] [1798447165.835113081] [robot_a.pose_monitor]: pose_monitor: получено 720 сообщений
+[pose_monitor-4] [INFO] [1798447167.835762135] [robot_a.pose_monitor]: pose_monitor: получено 740 сообщений
+[pose_monitor-4] [INFO] [1798447169.835684827] [robot_a.pose_monitor]: pose_monitor: получено 760 сообщений
+[pose_monitor-4] [INFO] [1798447171.835426195] [robot_a.pose_monitor]: pose_monitor: получено 780 сообщений
+[pose_monitor-4] [INFO] [1798447173.835561769] [robot_a.pose_monitor]: pose_monitor: получено 800 сообщений
+[pose_monitor-4] [INFO] [1798447175.835113948] [robot_a.pose_monitor]: pose_monitor: получено 820 сообщений
+[pose_monitor-4] [INFO] [1798447177.835705199] [robot_a.pose_monitor]: pose_monitor: получено 840 сообщений
+[pose_monitor-4] [INFO] [1798447179.835561342] [robot_a.pose_monitor]: pose_monitor: получено 860 сообщений
+[pose_monitor-4] [INFO] [1798447181.835348412] [robot_a.pose_monitor]: pose_monitor: получено 880 сообщений
+[pose_monitor-4] [INFO] [1798447183.835231740] [robot_a.pose_monitor]: pose_monitor: получено 900 сообщений
+[pose_monitor-4] [INFO] [1798447185.835356565] [robot_a.pose_monitor]: pose_monitor: получено 920 сообщений
+[pose_monitor-4] [INFO] [1798447187.835500095] [robot_a.pose_monitor]: pose_monitor: получено 940 сообщений
+[pose_monitor-4] [INFO] [1798447189.835242810] [robot_a.pose_monitor]: pose_monitor: получено 960 сообщений
+[pose_monitor-4] [INFO] [1798447191.835065378] [robot_a.pose_monitor]: pose_monitor: получено 980 сообщений
+[pose_monitor-4] [INFO] [1798447193.835301400] [robot_a.pose_monitor]: pose_monitor: получено 1000 сообщений
+[pose_monitor-4] [INFO] [1798447195.835216413] [robot_a.pose_monitor]: pose_monitor: получено 1020 сообщений
+[pose_monitor-4] [INFO] [1798447197.835182261] [robot_a.pose_monitor]: pose_monitor: получено 1040 сообщений
+[pose_monitor-4] [INFO] [1798447199.835388188] [robot_a.pose_monitor]: pose_monitor: получено 1060 сообщений
+[pose_monitor-4] [INFO] [1798447201.835405224] [robot_a.pose_monitor]: pose_monitor: получено 1080 сообщений
+[pose_monitor-4] [INFO] [1798447203.835306970] [robot_a.pose_monitor]: pose_monitor: получено 1100 сообщений
+[pose_monitor-4] [INFO] [1798447205.835742891] [robot_a.pose_monitor]: pose_monitor: получено 1120 сообщений
+[pose_monitor-4] [INFO] [1798447207.835941133] [robot_a.pose_monitor]: pose_monitor: получено 1140 сообщений
+[pose_monitor-4] [INFO] [1798447209.835666425] [robot_a.pose_monitor]: pose_monitor: получено 1160 сообщений
+[pose_monitor-4] [INFO] [1798447211.835756997] [robot_a.pose_monitor]: pose_monitor: получено 1180 сообщений
+[pose_monitor-4] [INFO] [1798447213.835069110] [robot_a.pose_monitor]: pose_monitor: получено 1200 сообщений
+[pose_monitor-4] [INFO] [1798447215.835143962] [robot_a.pose_monitor]: pose_monitor: получено 1220 сообщений
+[pose_monitor-4] [INFO] [1798447217.835139669] [robot_a.pose_monitor]: pose_monitor: получено 1240 сообщений
+[pose_monitor-4] [INFO] [1798447219.835360486] [robot_a.pose_monitor]: pose_monitor: получено 1260 сообщений
+[pose_monitor-4] [INFO] [1798447221.835563116] [robot_a.pose_monitor]: pose_monitor: получено 1280 сообщений
+[pose_monitor-4] [INFO] [1798447223.835559505] [robot_a.pose_monitor]: pose_monitor: получено 1300 сообщений
+[pose_monitor-4] [INFO] [1798447225.835627714] [robot_a.pose_monitor]: pose_monitor: получено 1320 сообщений
+[pose_monitor-4] [INFO] [1798447227.836359889] [robot_a.pose_monitor]: pose_monitor: получено 1340 сообщений
+[pose_monitor-4] [INFO] [1798447229.836111387] [robot_a.pose_monitor]: pose_monitor: получено 1360 сообщений
+[pose_monitor-4] [INFO] [1798447231.835878199] [robot_a.pose_monitor]: pose_monitor: получено 1380 сообщений
+[pose_monitor-4] [INFO] [1798447233.835283309] [robot_a.pose_monitor]: pose_monitor: получено 1400 сообщений
+[pose_monitor-4] [INFO] [1798447235.835467796] [robot_a.pose_monitor]: pose_monitor: получено 1420 сообщений
+[pose_monitor-4] [INFO] [1798447237.835197940] [robot_a.pose_monitor]: pose_monitor: получено 1440 сообщений
+[pose_monitor-4] [INFO] [1798447239.835300745] [robot_a.pose_monitor]: pose_monitor: получено 1460 сообщений
+[pose_monitor-4] [INFO] [1798447241.835295570] [robot_a.pose_monitor]: pose_monitor: получено 1480 сообщений
+[pose_monitor-4] [INFO] [1798447243.835154528] [robot_a.pose_monitor]: pose_monitor: получено 1500 сообщений
+[pose_monitor-4] [INFO] [1798447245.835317566] [robot_a.pose_monitor]: pose_monitor: получено 1520 сообщений
+[pose_monitor-4] [INFO] [1798447247.835496083] [robot_a.pose_monitor]: pose_monitor: получено 1540 сообщений
+[pose_monitor-4] [INFO] [1798447249.835463839] [robot_a.pose_monitor]: pose_monitor: получено 1560 сообщений
+[pose_monitor-4] [INFO] [1798447251.835306153] [robot_a.pose_monitor]: pose_monitor: получено 1580 сообщений
+[pose_monitor-4] [INFO] [1798447253.835121943] [robot_a.pose_monitor]: pose_monitor: получено 1600 сообщений
+[pose_monitor-4] [INFO] [1798447255.835599970] [robot_a.pose_monitor]: pose_monitor: получено 1620 сообщений
+[pose_monitor-4] [INFO] [1798447257.835202667] [robot_a.pose_monitor]: pose_monitor: получено 1640 сообщений
+[pose_monitor-4] [INFO] [1798447259.835221975] [robot_a.pose_monitor]: pose_monitor: получено 1660 сообщений
+[pose_monitor-4] [INFO] [1798447261.835160112] [robot_a.pose_monitor]: pose_monitor: получено 1680 сообщений
+[pose_monitor-4] [INFO] [1798447263.835637048] [robot_a.pose_monitor]: pose_monitor: получено 1700 сообщений
+[pose_monitor-4] [INFO] [1798447265.835283557] [robot_a.pose_monitor]: pose_monitor: получено 1720 сообщений
+[pose_monitor-4] [INFO] [1798447267.835220939] [robot_a.pose_monitor]: pose_monitor: получено 1740 сообщений
+[pose_monitor-4] [INFO] [1798447269.835425827] [robot_a.pose_monitor]: pose_monitor: получено 1760 сообщений
+[pose_monitor-4] [INFO] [1798447271.835826376] [robot_a.pose_monitor]: pose_monitor: получено 1780 сообщений

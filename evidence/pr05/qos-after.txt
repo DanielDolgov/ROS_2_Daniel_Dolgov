@@ -1,0 +1,31 @@
+$ timeout 3s ros2 topic echo /robot_a/sensor_pose --qos-reliability best_effort --once
+x: 7.06473970413208
+y: 6.537084579467773
+theta: 1.1520588397979736
+linear_velocity: 0.5
+angular_velocity: 0.30000001192092896
+---
+exit code: 0
+
+Files:             bag_0.mcap
+Bag size:          127.7 KiB
+Storage id:        mcap
+ROS Distro:        jazzy
+Duration:          177.400450135s
+Start:             Dec 28 2026 15:38:14.421170178 (1798447094.421170178)
+End:               Dec 28 2026 15:41:11.821620313 (1798447271.821620313)
+Messages:          1775
+Topic information: Topic: /robot_a/sensor_pose | Type: turtlesim/msg/Pose | Count: 1775 | Serialization Format: cdr
+Service:           0
+Service information: 
+$ replay (qos-overrides: best_effort) + echo best_effort
+x: 6.431417942047119
+y: 5.8025803565979
+theta: 0.5616146922111511
+linear_velocity: 0.5
+angular_velocity: 0.30000001192092896
+---
+exit code: 0
+$ тот же bag + echo reliable (тот же сбой на тех же данных)
+[WARN] [1798448004.022577914] [_ros2cli_12088]: New publisher discovered on topic '/robot_a/sensor_pose', offering incompatible QoS. No messages will be received from it. Last incompatible policy: RELIABILITY
+exit code: 124

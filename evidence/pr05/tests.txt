@@ -1,0 +1,21 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/daniel_dolgov/COURSE_3.1/Robotics/src/course_bringup
+plugins: ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-3.4.11, launch-testing-ros-0.26.12, ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-lint-0.17.5, cov-4.1.0, colcon-core-0.21.1
+collecting ... collected 7 items
+
+test/test_copyright.py::test_copyright SKIPPED (No copyright header ...) [ 14%]
+test/test_flake8.py::test_flake8 PASSED                                  [ 28%]
+test/test_pep257.py::test_pep257 PASSED                                  [ 42%]
+test/test_pose_relay.py::test_sensor_topic_is_relative PASSED            [ 57%]
+test/test_pose_relay.py::test_reliability_names_are_normalized PASSED    [ 71%]
+test/test_pose_relay.py::test_make_qos_keeps_depth_and_durability PASSED [ 85%]
+test/test_pose_relay.py::test_unknown_profile_rejected PASSED            [100%]
+
+=============================== warnings summary ===============================
+test/test_flake8.py: 12 warnings
+  Warning: This process (pid=7025) is multi-threaded, use of fork() may lead to deadlocks in the child.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================== 6 passed, 1 skipped, 12 warnings in 1.04s ===================
