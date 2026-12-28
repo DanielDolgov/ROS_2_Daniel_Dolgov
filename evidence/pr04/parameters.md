@@ -1,4 +1,4 @@
-﻿# ПР04. Параметры ноды patrol: скорость, поворот, частота публикации
+# ПР04. Параметры ноды patrol: скорость, поворот, частота публикации
 
 ROS 2 Jazzy · `ROS_DOMAIN_ID=16` · Ubuntu 24.04 (WSL2) · пакет `patrol` (`ament_python`)
 Тип позы: `ros2 topic type /turtle1/pose` → `turtlesim/msg/Pose`.
