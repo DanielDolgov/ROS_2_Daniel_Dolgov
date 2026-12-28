@@ -1,7 +1,7 @@
-﻿{
+{
   "schema_version": 1,
   "practice_id": "PR05",
-  "commit": "32c8d194dfb43e9c50472d8843008b6e9035db97",
+  "commit": "a9e397816f87fc9da470c890320787b62b85b3c9",
   "course_kit": {
     "version": "v1-w14",
     "archive_sha256": "e25042d832730390a9d5836e8ff337998f532880174a6d41fe64c51afa36973c"
@@ -42,18 +42,18 @@
       "status": "passed"
     },
     {
-      "name": "MCAP: один topic /robot_a/sensor_pose, 379 сообщений",
+      "name": "запись: ros2 bag info -> Storage id mcap, Messages: 1775, Duration 177.4 с, Topic information содержит единственную строку /robot_a/sensor_pose [turtlesim/msg/Pose] (Count: 1775) при Service: 0 - один поток; метаданные скопированы в bag-metadata.yaml",
       "status": "passed"
     },
     {
-      "name": "replay с QoS override: best_effort echo получил сообщение, exit=0",
+      "name": "повтор той же записи: rosbag2_player печатает 'Overriding QoS profile for topic /robot_a/sensor_pose', echo best_effort получил сообщение из bag (exit code 0), echo reliable на тех же 1775 сообщениях не получил (exit code 124) - qos-after.txt",
       "status": "passed"
     }
   ],
   "defect": {
-    "reproducer": "Запустить launch с subscriber_reliability:=reliable и выполнить timeout 3s ros2 topic echo /robot_a/sensor_pose --qos-reliability reliable --once. Команда завершается по timeout (124); qos-before.txt содержит предупреждение о несовместимой RELIABILITY.",
-    "root_cause": "pose_relay публикует sensor_pose с best_effort, тогда как reliable подписчик требует reliable. Издатель best_effort не удовлетворяет этому запросу, поэтому топик виден, но сообщения такому подписчику не доставляются.",
-    "proof_after": "После запуска с subscriber_reliability:=best_effort живой echo завершился с кодом 0. Тот же профиль получил сообщение из evidence/pr05/bag при ros2 bag play с config/qos-overrides.yaml; bag содержит 379 сообщений единственного топика /robot_a/sensor_pose."
+    "reproducer": "launch namespace:=robot_a subscriber_reliability:=reliable record:=false: ros2 topic list печатает /robot_a/sensor_pose, ros2 topic info --verbose даёт Publisher count: 1 (pose_relay, /robot_a) с Reliability: BEST_EFFORT и Subscription count: 1 (pose_monitor, /robot_a) с Reliability: RELIABLE при одинаковом типе turtlesim/msg/Pose и одинаковом hash типа. timeout 3s ros2 topic echo /robot_a/sensor_pose --qos-reliability reliable --once не напечатал ни одного сообщения, предварительно вывед '[WARN] New publisher discovered on topic /robot_a/sensor_pose, offering incompatible QoS. No messages will be received from it. Last incompatible policy: RELIABILITY' и завершившись по таймауту (exit code 124). В логе launch обе конечные точки сообщают о несовместимости: издатель - 'New subscription discovered on topic sensor_pose, requesting incompatible QoS. No messages will be sent to it. Last incompatible policy: RELIABILITY', подписчик - зеркально; pose_monitor печатал 'получено 0 сообщений' на всех интервалах (qos-before.txt, launch.log).",
+    "root_cause": "Совместимость проверяется по конечным точкам, а не по имени топика: издатель предлагает гарантии, подписчик запрашивает минимум, и запрос не может быть строже предложения. pose_relay создаёт издателя с QoSReliabilityPolicy.BEST_EFFORT, pose_monitor получает RELIABLE из параметра launch. Надёжная подписка требует подтверждения доставки и повторных передач, которых у best-effort издателя нет, поэтому DDS не соединяет пару конечных точек: discovery, имя и тип топика видны, а обработчик подписчика не вызывается ни разу. Увеличение depth не помогает - depth относится к политике history и не меняет reliability; DDS прямо называет последнюю несовместимую политику RELIABILITY. Исправление - совместимый профиль подписчика, а не изменение имени топика.",
+    "proof_after": "Тот же launch с subscriber_reliability:=best_effort: предупреждений о несовместимости нет, pose_monitor печатает растущий счётчик (20, 40, 60, 80), timeout 3s ros2 topic echo --qos-reliability best_effort --once вернул позу (x 7.064739, y 6.537084, theta 1.152058, linear_velocity 0.5, angular_velocity 0.3) с exit code 0. Записан один поток: ros2 bag info - Storage id mcap, Duration 177.400 с, Messages 1775, единственная строка Topic information /robot_a/sensor_pose [turtlesim/msg/Pose] Count 1775 при Service 0; метаданные - в bag-metadata.yaml. На повторе этой же записи rosbag2_player печатает 'Overriding QoS profile for topic /robot_a/sensor_pose' (config/qos-overrides.yaml): echo --qos-reliability best_effort получил сообщение из записи (x 6.431417, y 5.802580, theta 0.561614 - отличается от живого, значит источником был bag) с exit code 0, а echo --qos-reliability reliable на тех же 1775 сообщениях снова не получил ничего (exit code 124). Изменено только требование читателя, вход тот же. Аргументы запуска, версия кода и команда replay в MCAP не хранятся, поэтому зафиксированы в этом отчёте."
   },
   "claims": {
     "public_tests_passed": true,
