@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "practice_id": "PR06",
+  "commit": "4884c109ee7a758fa008ee941c8f9ccf43f15692",
+  "course_kit": {
+    "version": "v1-w14",
+    "archive_sha256": "e25042d832730390a9d5836e8ff337998f532880174a6d41fe64c51afa36973c"
+  },
+  "commands": [
+    "colcon build --symlink-install --packages-select course_description",
+    "xacro src/course_description/urdf/vehicle.urdf.xacro > /tmp/vehicle.urdf",
+    "check_urdf /tmp/vehicle.urdf",
+    "colcon test --packages-select course_description && colcon test-result --verbose",
+    "cd src/course_description && python3 -m pytest test -v",
+    "python3 -m course_description.offsets camera_link camera_optical_frame lidar_link imu_link front_left_wheel_link front_right_wheel_link rear_left_wheel_link rear_right_wheel_link",
+    "python3 -m course_description.offsets lidar_link --defect lidar_link:camera_link",
+    "ros2 launch course_description description.launch.py use_rviz:=true",
+    "ros2 run tf2_ros tf2_echo base_link lidar_link",
+    "ros2 run tf2_ros tf2_echo camera_link lidar_link",
+    "ros2 run tf2_tools view_frames",
+    "ros2 topic info /tf_static --verbose",
+    "timeout 4 ros2 topic echo /tf_static --once --qos-durability transient_local --qos-reliability reliable",
+    "timeout 4 ros2 topic echo /tf_static --once --qos-durability volatile --qos-reliability reliable",
+    "ros2 topic info /tf --verbose"
+  ],
+  "tests": [
+    {"name": "сборка course_description (colcon build: Finished без test failures) - model-check.txt", "status": "passed"},
+    {"name": "xacro разворачивается, check_urdf завершается кодом 0: root Link: base_link has 7 child(ren), 12 звеньев и 11 сочленений, корень один - model-check.txt", "status": "passed"},
+    {"name": "дерево связно и ациклично: у звена ровно один родитель, единственное звено без родителя - base_link, все 12 звеньев достижимы из корня (test_tree_is_connected_and_acyclic)", "status": "passed"},
+    {"name": "звенья контракта на месте: base_link, camera_link, lidar_link, imu_link, плюс оптический фрейм камеры, два поворотных кулака и четыре колеса; камера, лидар и IMU закреплены на base_link, camera_optical_frame - на camera_link, все четыре сочленения fixed (test_sensor_parents_match_contract, test_sensor_joints_are_fixed)", "status": "passed"},
+    {"name": "геометрия пересчитана из xacro:property независимо от Xacro: камера 0.4450, 0, 0.2360; лидар 0.2800, 0, 0.3185; IMU -0.1500, 0, 0.1960; tf2_echo base_link lidar_link даёт 0.280, 0, 0.319 - то же (test_sensor_absolute_positions, tf-tree-base.txt)", "status": "passed"},
+    {"name": "колёса: z центра = wheel_radius = 0.12, |y| = track_width/2 + wheel_width/2 = 0.34, x передних = +wheelbase/2 = 0.40, задних = -0.40; ось вращения continuous - y, ось поворотного кулака revolute - z с ограничением +-0.6 (test_wheels_touch_ground_and_match_track, test_steering_is_revolute_about_z)", "status": "passed"},
+    {"name": "visual и collision заданы отдельно для всех звеньев с геометрией; camera_optical_frame - чистый фрейм REP-103 с rpy (-pi/2, 0, -pi/2) без смещения (test_links_have_visual_collision_inertial, test_camera_optical_frame_rotation)", "status": "passed"},
+    {"name": "единицы СИ и физически допустимая инерция: масса каждого звена > 0, главные моменты положительны и выполняют неравенство треугольника, izz колеса = m r^2 / 2 - формулы параллелепипеда и цилиндра (test_inertia_is_physically_possible, test_wheel_inertia_matches_cylinder)", "status": "passed"},
+    {"name": "размеры параметризованы: в геометрии тел xacro:macro нет числовых литералов, колёсная база 0.80, колея 0.62, радиус 0.12 и ширина колеса 0.06 вынесены в именованные xacro:property, корпус и позиции сенсоров выведены из них формулами (test_dimensions_are_parameterized, test_required_properties_defined)", "status": "passed"},
+    {"name": "QoS tf: ros2 topic info /tf_static --verbose даёт Publisher count: 1, Node name: robot_state_publisher, Reliability: RELIABLE и Durability: TRANSIENT_LOCAL; поздний подписчик с transient_local получил все четыре преобразования (exit=0), подписчик с volatile не получил ничего (exit=124); у /tf - RELIABLE + VOLATILE (tf-qos.txt)", "status": "passed"},
+    {"name": "дефект воспроизведён отдельным коммитом: при parent lidar_link = camera_link и прежнем origin 0.28 0 0.3185 check_urdf по-прежнему завершается кодом 0 (у корня становится 6 детей вместо 7), tf2_echo base_link lidar_link даёт 0.725, 0, 0.554, а tf2_echo camera_link lidar_link - прежний offset; падают test_sensor_parents_match_contract и test_sensor_absolute_positions, остальные 13 проходят (defect-tests.txt: 2 failed, 13 passed, 1 skipped; lidar-parent-defect.txt, frames-defect.pdf)", "status": "passed"},
+    {"name": "исправление доказано повтором того же теста: после возврата parent=base_link - 15 passed, 1 skipped (только test_copyright пропускается шаблоном пакета), tf2_echo base_link lidar_link вернулся к 0.280, 0, 0.319 = ожидаемое преобразование из frames.md, check_urdf - снова 7 child(ren), view_frames - одно дерево с корнем base_link (tests.txt, lidar-parent-fixed.txt, frames-fixed.pdf)", "status": "passed"}
+  ],
+  "defect": {
+    "reproducer": "В отдельном коммите в urdf/vehicle.urdf.xacro у вызова fixed_cylinder_sensor name=\"lidar_link\" родитель изменён base_link -> camera_link при неизменном origin xyz = 0.28 0 0.3185 (git show: 1 файл, 1 изменённая строка). check_urdf на развёрнутом URDF завершается кодом 0 и печатает 'Successfully Parsed XML', 'root Link: base_link has 6 child(ren)': дерево остаётся связным и ацикличным, единственное видимое отличие - у корня стало на одного ребёнка меньше. ros2 run tf2_ros tf2_echo base_link lidar_link вместо 0.280, 0, 0.319 выдаёт 0.725, 0, 0.554: offset прибавился к позиции камеры (0.4450, 0, 0.2360), то есть x = 0.4450 + 0.28, z = 0.2360 + 0.3185. ros2 run tf2_ros tf2_echo camera_link lidar_link печатает прежний offset - связь жива, неверен именно parent. python3 -m course_description.offsets lidar_link подтверждает 0.7250, 0, 0.5545; тот же расчёт для исправленной модели даёт 0.2800, 0, 0.3185 (флаг --defect переставляет родителя на бумаге). python3 -m pytest test -v: 2 failed, 13 passed, 1 skipped - падают test_sensor_parents_match_contract и test_sensor_absolute_positions. В RViz при Fixed Frame = base_link лидар отрисован вне корпуса спереди-сверху (lidar-parent-defect.txt, defect-tests.txt, frames-defect.pdf).",
+    "root_cause": "Преобразование звена - не абсолютные числа, а сочленение: parent выбирает, к какой системе координат прибавляется origin. В URDF хранится только дерево, поэтому при ошибочном родителе описание внутренне согласовано: звено достижимо из корня, циклов нет, у каждого звена один родитель, разбор XML и проверка структуры проходят - check_urdf фиксирует лишь то, что у base_link стало 6 детей вместо 7, и завершается нулём. Геометрически позиция lidar_link в base_link стала суммой base->camera и origin лидара: сенсор описан относительно камеры, хотя камера - независимый сенсор, а не опора лидара, и любая переустановка или движение камеры уводит за собой лидар. Владелец преобразования остался прежним (robot_state_publisher, Publisher count: 1), поэтому профили QoS и признаки двух издателей об ошибке не сообщают. Замечают дефект только сравнением ожидаемого преобразования с фактическим: tf2_echo по конкретной паре фреймов, таблица ожидаемых связей в frames.md и тест абсолютной позиции. Структурная корректность не доказывает геометрию.",
+    "proof_after": "Возврат parent=\"base_link\" в том же вызове макроса, colcon build --symlink-install --packages-select course_description и повтор того же набора проверок. python3 -m pytest test -v: 15 passed, 1 skipped, включая ранее упавшие test_sensor_parents_match_contract и test_sensor_absolute_positions (tests.txt). ros2 run tf2_ros tf2_echo base_link lidar_link снова даёт 0.280, 0, 0.319 - совпадает с ожидаемым преобразованием из таблицы frames.md и с expected-offsets.txt; check_urdf печатает root Link: base_link has 7 child(ren) с кодом 0 (lidar-parent-fixed.txt); view_frames показывает одно связное дерево с корнем base_link, где камера, лидар и IMU - непосредственные дети корпуса, а camera_optical_frame - ребёнок камеры (frames-fixed.pdf). Вывод: так как check_urdf принимает ошибочный по смыслу parent, владельцы и ожидаемые преобразования зафиксированы в frames.md, а геометрия проверяется тестом."
+  },
+  "claims": {
+    "public_tests_passed": true,
+    "defect_reproduced": true,
+    "defect_fixed": true
+  },
+  "time": { "contact_academic_hours": 2, "self_study_hours": 3 },
+  "ai_used": true
+}
