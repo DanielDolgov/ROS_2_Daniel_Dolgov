@@ -21,14 +21,18 @@ jobs:
       - name: Установить недостающие ROS-пакеты
         shell: bash
         run: |
-          apt-get update -qq
-          apt-get install -y -qq \
-            python3-pytest \
+          set -o pipefail
+          apt-get update
+          apt-get install -y --no-install-recommends \
             ros-jazzy-xacro \
             ros-jazzy-robot-state-publisher \
             ros-jazzy-urdfdom \
             ros-jazzy-tf2-tools \
-            ros-jazzy-tf2-ros
+            ros-jazzy-tf2-ros \
+            ros-jazzy-turtlesim \
+            python3-pytest
+          which xacro check_urdf
+          python3 -m pytest --version
 
       - name: Собрать workspace
         shell: bash
