@@ -1,0 +1,28 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/daniel_dolgov/COURSE_3.1/Robotics/src/patrol
+plugins: ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-3.4.11, launch-testing-ros-0.26.12, ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-lint-0.17.5, cov-4.1.0, colcon-core-0.21.1
+collecting ... collected 14 items
+
+test/test_copyright.py::test_copyright SKIPPED (No copyright header ...) [  7%]
+test/test_flake8.py::test_flake8 PASSED                                  [ 14%]
+test/test_patrol.py::test_no_pose_yields_zero_command PASSED             [ 21%]
+test/test_patrol.py::test_pose_yields_parameter_command PASSED           [ 28%]
+test/test_patrol.py::test_normal_change_10_to_5_hz PASSED                [ 35%]
+test/test_patrol.py::test_rejects_zero PASSED                            [ 42%]
+test/test_patrol.py::test_rejects_negative PASSED                        [ 50%]
+test/test_patrol.py::test_rejects_nan PASSED                             [ 57%]
+test/test_patrol.py::test_rejects_infinity_and_out_of_range PASSED       [ 64%]
+test/test_patrol.py::test_range_boundaries_are_inclusive PASSED          [ 71%]
+test/test_patrol.py::test_validation_does_not_change_input PASSED        [ 78%]
+test/test_patrol.py::test_zero_hz_rejected_without_touching_timer PASSED [ 85%]
+test/test_patrol.py::test_valid_hz_recreates_single_timer PASSED         [ 92%]
+test/test_pep257.py::test_pep257 PASSED                                  [100%]
+
+=============================== warnings summary ===============================
+test/test_flake8.py: 12 warnings
+  Warning: This process (pid=13406) is multi-threaded, use of fork() may lead to deadlocks in the child.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================== 13 passed, 1 skipped, 12 warnings in 1.18s ==================
