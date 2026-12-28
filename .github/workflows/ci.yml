@@ -10,7 +10,7 @@ jobs:
       image: ros:jazzy
     timeout-minutes: 15
     env:
-      COURSE_KIT_URL: https://ros.lms.ci.nsu.ru/downloads/robotics-course-kit-v1-w10-7a91d388d7bd.tar.gz
+      COURSE_KIT_URL: https://ros.lms.ci.nsu.ru/downloads/robotics-course-kit-v1-w14-e25042d83273.tar.gz
       COURSE_KIT_SHA256: e25042d832730390a9d5836e8ff337998f532880174a6d41fe64c51afa36973c
     steps:
       - name: Получить всю историю коммитов
