@@ -31,8 +31,6 @@ jobs:
             ros-jazzy-tf2-ros \
             ros-jazzy-turtlesim \
             python3-pytest
-          which xacro check_urdf
-          python3 -m pytest --version
 
       - name: Собрать workspace
         shell: bash
