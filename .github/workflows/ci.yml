@@ -1,38 +1,62 @@
-name: PR04 — параметры patrol и evidence
+name: PR05 — course_bringup, QoS и evidence
+
 on: [push, pull_request]
+
 jobs:
-  pr04-build:
-    name: PR04 — сборка и тесты patrol
+  pr05-build:
+    name: PR05 — сборка, тесты и комплектность evidence
     runs-on: ubuntu-latest
     container:
       image: ros:jazzy
     timeout-minutes: 15
     env:
-      COURSE_KIT_URL: https://ros.lms.ci.nsu.ru/downloads/robotics-course-kit-v1-w14-e25042d83273.tar.gz
+      COURSE_KIT_URL: https://ros.lms.ci.nsu.ru/downloads/robotics-course-kit-v1-w10-7a91d388d7bd.tar.gz
       COURSE_KIT_SHA256: e25042d832730390a9d5836e8ff337998f532880174a6d41fe64c51afa36973c
     steps:
       - name: Получить всю историю коммитов
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
       - name: Установить недостающие ROS-пакеты
         shell: bash
-        run: apt-get update -qq && apt-get install -y -qq ros-jazzy-turtlesim
-      - name: Собрать PR04
+        run: |
+          apt-get update -qq
+          apt-get install -y -qq \
+            ros-jazzy-turtlesim \
+            ros-jazzy-ros2bag \
+            ros-jazzy-rosbag2 \
+            ros-jazzy-rosbag2-py \
+            ros-jazzy-rosbag2-storage-mcap \
+            ros-jazzy-mcap-vendor
+
+      - name: Собрать PR05
         shell: bash
         run: |
           set -o pipefail
           source /opt/ros/jazzy/setup.bash
-          colcon build --symlink-install --packages-select patrol turtle_bringup
+          colcon build --symlink-install \
+            --packages-select patrol turtle_bringup course_bringup
           source install/setup.bash
           ros2 pkg prefix patrol
           ros2 pkg executables patrol
+          ros2 pkg executables course_bringup
+          ros2 bag record --help | grep -qi mcap
+
       - name: Тесты пакета patrol
         shell: bash
         run: |
           source /opt/ros/jazzy/setup.bash
           source install/setup.bash
           cd src/patrol && python3 -m pytest test -v
+
+      - name: Тесты пакета course_bringup
+        shell: bash
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          source install/setup.bash
+          cd src/course_bringup && python3 -m pytest test -v
+
       - name: Скачать зафиксированный комплект курса
         shell: bash
         run: |
@@ -40,6 +64,7 @@ jobs:
           printf '%s  %s\n' "$COURSE_KIT_SHA256" /tmp/course-kit.tar.gz | sha256sum -c -
           mkdir -p .course-kit
           tar -xzf /tmp/course-kit.tar.gz -C .course-kit
-      - name: Проверить комплектность evidence PR04
+
+      - name: Проверить комплектность evidence PR05
         shell: bash
-        run: python3 .course-kit/v1/tools/check_practice.py PR04 --submission .
+        run: python3 .course-kit/v1/tools/check_practice.py PR05 --submission .
