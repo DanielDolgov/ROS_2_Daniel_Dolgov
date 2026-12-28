@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "practice_id": "PR06",
-  "commit": "4884c109ee7a758fa008ee941c8f9ccf43f15692",
+  "commit": "07bc6dd13f40cd370ec6227530b505b2efbb9aeb",
   "course_kit": {
     "version": "v1-w14",
     "archive_sha256": "e25042d832730390a9d5836e8ff337998f532880174a6d41fe64c51afa36973c"
